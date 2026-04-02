@@ -1,19 +1,20 @@
 # Web Site Audit Skill
 
-A comprehensive website and application audit tool with **dyslexia-friendly design as a first-class concern**. Built as a [Claude Code skill](https://docs.anthropic.com/en/docs/claude-code) that can also be used standalone as a design reference.
+A comprehensive website and application audit tool with **dyslexia-friendly design and dyscalculia-friendly design as first-class concerns**. Built as a [Claude Code skill](https://docs.anthropic.com/en/docs/claude-code) that can also be used standalone as a design reference.
 
 ## What It Does
 
-Audits websites across seven weighted dimensions:
+Audits websites across eight weighted dimensions:
 
 | Dimension | Weight | Focus |
-|-----------|--------|-------|
-| Dyslexia-Friendly Design | 20% | Typography, spacing, contrast, readability |
+|-----------|--------|----------|
+| Dyslexia-Friendly Design | 15% | Typography, spacing, contrast, readability |
+| Dyscalculia-Friendly Design | 10% | Number presentation, data tables, forms, currency, time |
 | WCAG 2.1 AA Accessibility | 20% | Perceivable, Operable, Understandable, Robust |
-| Code Quality | 15% | Semantic HTML, valid markup, framework best practices |
-| UX / Usability | 15% | Navigation, mobile, error handling, information architecture |
-| Performance | 10% | Core Web Vitals, image optimization, bundle size |
-| Visual Design | 10% | Hierarchy, consistency, whitespace, branding |
+| UX / Usability | 13% | Navigation, mobile, error handling, information architecture |
+| Code Quality | 12% | Semantic HTML, valid markup, framework best practices |
+| Performance | 12% | Core Web Vitals, image optimization, bundle size |
+| Visual Design | 8% | Hierarchy, consistency, whitespace, branding |
 | SEO & Security | 10% | Meta tags, security headers, structured data, HTTPS |
 
 Produces a scored report (1-5 per dimension, weighted overall grade A-F) with actionable recommendations, code examples, and a prioritized fix list.
@@ -25,8 +26,9 @@ web-site-audit/
 ├── skill/                    # Claude Code skill files
 │   ├── SKILL.md              # Main skill instructions
 │   └── references/
-│       ├── audit-criteria.md # Full scoring rubric (7 dimensions)
-│       └── dyslexia-guide.md # Dyslexia design standards + research
+│       ├── audit-criteria.md # Full scoring rubric (8 dimensions)
+│       ├── dyslexia-guide.md # Dyslexia design standards + research
+│       └── dyscalculia-guide.md # Dyscalculia design standards for numbers
 ├── examples/                 # Ready-to-use code examples
 │   ├── react/                # React + TypeScript components
 │   ├── angular/              # Angular components
@@ -57,7 +59,8 @@ Install the `.skill` file from the [Releases](../../releases) page, or copy the 
 The `skill/references/` folder contains standalone design guides:
 
 - **[dyslexia-guide.md](skill/references/dyslexia-guide.md)** — Complete dyslexia-friendly design standards with font recommendations, spacing specs, color combinations, CSS custom properties, and React component patterns
-- **[audit-criteria.md](skill/references/audit-criteria.md)** — Scoring rubric for all seven audit dimensions with pass/fail criteria
+- **[dyscalculia-guide.md](skill/references/dyscalculia-guide.md)** — Complete dyscalculia-friendly design standards for number presentation, data tables, forms, currency handling, time/dates, and data visualization
+- **[audit-criteria.md](skill/references/audit-criteria.md)** — Scoring rubric for all eight audit dimensions with pass/fail criteria
 
 ### Code Examples
 
@@ -84,13 +87,30 @@ The most impactful changes you can make:
 
 See [dyslexia-guide.md](skill/references/dyslexia-guide.md) for the full guide with research citations.
 
+## Dyscalculia-Friendly Design Quick Reference
+
+Numbers don't have to be hard. Key strategies for users with dyscalculia:
+
+| What | Target | Why |
+|------|--------|-----|
+| Number context | Pair every number with plain language | Numbers without explanation are just shapes |
+| Spacing | ≥ 12px padding around number blocks | Prevents visual distortion and merging |
+| Tables | Text summary, zebra striping, row hover | Helps users track across columns without losing place |
+| Decimals | Only for currency, used consistently | Inconsistent £10 + £5.50 looks like £150 to some users |
+| Percentages | Show ratios: "1 in 7" alongside "14%" | Ratios are more intuitive than percentages |
+| Forms | Pre-fill known values, flexible input formats | Reduces cognitive load and mental math |
+| Currency | Always show symbol (£50 not 50), consistent decimals | Clarity prevents costly errors |
+| Time/Dates | Words not numbers (4 April, not 04/04), natural language (about 30 minutes) | Reduces confusion and cognitive processing |
+
+See [dyscalculia-guide.md](skill/references/dyscalculia-guide.md) for the full guide with research citations.
+
 ## Contributing
 
 See [CONTRIBUTING.md](docs/CONTRIBUTING.md) for guidelines. Key areas where contributions are welcome:
 
 - Additional framework examples (Vue, Svelte, etc.)
 - Automated testing scripts (Lighthouse, axe-core integrations)
-- Translations of the dyslexia guide
+- Translations of the dyslexia and dyscalculia guides
 - Research citations and updates
 
 ## License

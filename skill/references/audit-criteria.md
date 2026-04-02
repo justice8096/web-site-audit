@@ -1,10 +1,10 @@
 # Audit Scoring Criteria
 
-Full rubric for the seven-dimension web site audit. Each dimension is scored 1-5.
+Full rubric for the eight-dimension web site audit. Each dimension is scored 1-5.
 
 ---
 
-## 1. Dyslexia-Friendly Design (20% weight)
+## 1. Dyslexia-Friendly Design (15% weight)
 
 | Score | Criteria |
 |-------|----------|
@@ -22,7 +22,33 @@ Full rubric for the seven-dimension web site audit. Each dimension is scored 1-5
 
 ---
 
-## 2. WCAG 2.1 AA Accessibility (20% weight)
+## 2. Dyscalculia-Friendly Design (10% weight)
+
+| Score | Criteria |
+|-------|----------|
+| 5 | Numbers always in context with plain-language explanation; generous spacing around numeric values; tables have text summaries, zebra striping, and row hover; no mental math required; flexible input formats accepted; currency/percentages simplified; no time-pressure mechanics; data visualizations annotated with text alternatives |
+| 4 | Most numbers have context; tables are well-formatted with good padding; forms pre-fill known data; minor gaps (e.g., some percentages without ratio alternatives, a timer without extension option) |
+| 3 | Numbers are generally readable but some lack context; tables exist without text summaries; forms accept limited number formats; some unnecessary decimals or raw percentages |
+| 2 | Dense numeric tables without summaries or row tracking; users required to perform calculations; number fields reject valid formats; numbers displayed without context or explanation; unnecessary precision throughout |
+| 1 | Numbers are core to the interface but no accommodations made; cramped tables with no hover/stripe; CAPTCHA or verification requires math; time-pressure countdowns with no alternative; raw data dumps with no explanation |
+
+**Critical issues (automatic score cap at 2):**
+- Math-based CAPTCHA or verification ("what is 7 + 3?")
+- Users required to calculate totals or differences manually
+- Currency displayed as £10.00 alongside £5 (inconsistent decimal usage that makes amounts look like larger numbers)
+- Dense data tables with no text summary and no row tracking aid
+
+**Key evaluation areas (see [references/dyscalculia-guide.md](references/dyscalculia-guide.md)):**
+- Number formatting and presentation
+- Data table design and alternatives
+- Form input flexibility and validation
+- Currency and money display
+- Time, dates, and countdowns
+- Charts and data visualization
+
+---
+
+## 3. WCAG 2.1 AA Accessibility (20% weight)
 
 Evaluate against the four POUR principles:
 
@@ -65,7 +91,7 @@ Evaluate against the four POUR principles:
 
 ---
 
-## 3. UX / Usability (15% weight)
+## 4. UX / Usability (13% weight)
 
 | Score | Criteria |
 |-------|----------|
@@ -84,7 +110,7 @@ Evaluate against the four POUR principles:
 
 ---
 
-## 4. Visual Design (10% weight)
+## 5. Visual Design (8% weight)
 
 | Score | Criteria |
 |-------|----------|
@@ -103,7 +129,7 @@ Evaluate against the four POUR principles:
 
 ---
 
-## 5. Code Quality (15% weight)
+## 6. Code Quality (12% weight)
 
 | Score | Criteria |
 |-------|----------|
@@ -125,7 +151,7 @@ Evaluate against the four POUR principles:
 
 ---
 
-## 6. Performance (10% weight)
+## 7. Performance (12% weight)
 
 Target Core Web Vitals thresholds (2026):
 
@@ -153,7 +179,7 @@ Target Core Web Vitals thresholds (2026):
 
 ---
 
-## 7. SEO & Security (10% weight)
+## 8. SEO & Security (10% weight)
 
 ### SEO
 
@@ -192,9 +218,9 @@ Target Core Web Vitals thresholds (2026):
 ## Weighted Score Calculation
 
 ```
-Overall = (Dyslexia × 0.20) + (WCAG × 0.20) + (UX × 0.15) +
-          (Visual × 0.10) + (Code × 0.15) + (Performance × 0.10) +
-          (SEO/Security × 0.10)
+Overall = (Dyslexia × 0.15) + (Dyscalculia × 0.10) + (WCAG × 0.20) +
+          (UX × 0.13) + (Visual × 0.08) + (Code × 0.12) +
+          (Performance × 0.12) + (SEO/Security × 0.10)
 ```
 
 ## Grade Scale
