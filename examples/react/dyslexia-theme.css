@@ -1,0 +1,122 @@
+/*
+ * Dyslexia-Friendly Theme — CSS Custom Properties
+ *
+ * Apply to your app's root stylesheet. The DyslexiaToggle component
+ * switches between themes by setting data-theme on <html>.
+ *
+ * Default theme: clean, accessible, good baseline.
+ * Dyslexia theme: optimized for readers with dyslexia.
+ */
+
+:root,
+[data-theme="default"] {
+  /* Typography */
+  --font-family: 'Atkinson Hyperlegible', Verdana, Arial, sans-serif;
+  --font-size-body: 18px;
+  --font-size-small: 16px;
+  --font-size-caption: 14px;
+  --font-weight-body: 400;
+  --line-height: 1.6;
+  --letter-spacing: 0.03em;
+  --word-spacing: 0.05em;
+  --max-line-length: 65ch;
+
+  /* Colors — off-white to reduce visual stress */
+  --color-text: #1a1a1a;
+  --color-text-secondary: #4a4a4a;
+  --color-bg: #fafafa;
+  --color-bg-secondary: #f0f0f0;
+  --color-accent: #2563eb;
+  --color-accent-hover: #1d4ed8;
+  --color-border: #d1d5db;
+
+  /* Spacing */
+  --spacing-paragraph: 1.5em;
+  --spacing-section: 2.5em;
+}
+
+[data-theme="dyslexia"] {
+  /* Typography — larger, more spaced */
+  --font-size-body: 20px;
+  --font-size-small: 18px;
+  --font-size-caption: 16px;
+  --font-weight-body: 400;
+  --line-height: 1.8;
+  --letter-spacing: 0.05em;
+  --word-spacing: 0.1em;
+  --max-line-length: 55ch;
+
+  /* Colors — cream background, softer contrast */
+  --color-text: #2d2d2d;
+  --color-text-secondary: #555555;
+  --color-bg: #fff8f0;
+  --color-bg-secondary: #fff0e0;
+  --color-accent: #1e40af;
+  --color-accent-hover: #1e3a8a;
+  --color-border: #c9b99a;
+
+  /* Spacing — more breathing room */
+  --spacing-paragraph: 2em;
+  --spacing-section: 3em;
+}
+
+/* Base styles using the custom properties */
+body {
+  font-family: var(--font-family);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-body);
+  line-height: var(--line-height);
+  letter-spacing: var(--letter-spacing);
+  word-spacing: var(--word-spacing);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+}
+
+main,
+article,
+.content {
+  max-width: var(--max-line-length);
+}
+
+/* Never justify text */
+p, li, td, dd, blockquote {
+  text-align: left;
+}
+
+p {
+  margin-bottom: var(--spacing-paragraph);
+}
+
+section, .section {
+  margin-bottom: var(--spacing-section);
+}
+
+/* Toggle button styling */
+.dyslexia-toggle {
+  padding: 0.5em 1em;
+  border: 2px solid var(--color-border);
+  border-radius: 6px;
+  background: var(--color-bg-secondary);
+  color: var(--color-text);
+  font-family: var(--font-family);
+  font-size: var(--font-size-small);
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+  min-height: 44px;  /* WCAG touch target */
+  min-width: 44px;
+}
+
+.dyslexia-toggle:hover {
+  border-color: var(--color-accent);
+}
+
+.dyslexia-toggle:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.dyslexia-toggle[aria-pressed="true"] {
+  background: var(--color-accent);
+  color: white;
+  border-color: var(--color-accent);
+}

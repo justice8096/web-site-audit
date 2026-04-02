@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="default">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dyslexia-Friendly Toggle — Vanilla Example</title>
+
+  <!--
+    Load Atkinson Hyperlegible from Google Fonts.
+    Designed by the Braille Institute for maximum character differentiation.
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ============================================
+       CSS Custom Properties — Theme System
+       ============================================ */
+    :root,
+    [data-theme="default"] {
+      --font-family: 'Atkinson Hyperlegible', Verdana, Arial, sans-serif;
+      --font-size-body: 18px;
+      --line-height: 1.6;
+      --letter-spacing: 0.03em;
+      --word-spacing: 0.05em;
+      --max-line-length: 65ch;
+      --color-text: #1a1a1a;
+      --color-bg: #fafafa;
+      --color-bg-secondary: #f0f0f0;
+      --color-accent: #2563eb;
+      --color-border: #d1d5db;
+      --spacing-paragraph: 1.5em;
+    }
+
+    [data-theme="dyslexia"] {
+      --font-size-body: 20px;
+      --line-height: 1.8;
+      --letter-spacing: 0.05em;
+      --word-spacing: 0.1em;
+      --max-line-length: 55ch;
+      --color-text: #2d2d2d;
+      --color-bg: #fff8f0;
+      --color-bg-secondary: #fff0e0;
+      --color-accent: #1e40af;
+      --color-border: #c9b99a;
+      --spacing-paragraph: 2em;
+    }
+
+    /* ============================================
+       Base Styles
+       ============================================ */
+    body {
+      font-family: var(--font-family);
+      font-size: var(--font-size-body);
+      line-height: var(--line-height);
+      letter-spacing: var(--letter-spacing);
+      word-spacing: var(--word-spacing);
+      color: var(--color-text);
+      background-color: var(--color-bg);
+      margin: 0;
+      padding: 2em;
+    }
+
+    main {
+      max-width: var(--max-line-length);
+      margin: 0 auto;
+    }
+
+    p {
+      text-align: left;
+      margin-bottom: var(--spacing-paragraph);
+    }
+
+    h1, h2, h3 {
+      text-align: left;
+      margin-top: 1.5em;
+    }
+
+    /* ============================================
+       Toggle Button
+       ============================================ */
+    .dyslexia-toggle {
+      position: fixed;
+      top: 1em;
+      right: 1em;
+      padding: 0.6em 1.2em;
+      border: 2px solid var(--color-border);
+      border-radius: 8px;
+      background: var(--color-bg-secondary);
+      color: var(--color-text);
+      font-family: var(--font-family);
+      font-size: 16px;
+      cursor: pointer;
+      min-height: 44px;
+      min-width: 44px;
+      transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+      z-index: 1000;
+    }
+
+    .dyslexia-toggle:hover {
+      border-color: var(--color-accent);
+    }
+
+    .dyslexia-toggle:focus-visible {
+      outline: 3px solid var(--color-accent);
+      outline-offset: 2px;
+    }
+
+    .dyslexia-toggle[aria-pressed="true"] {
+      background: var(--color-accent);
+      color: white;
+      border-color: var(--color-accent);
+    }
+  </style>
+</head>
+<body>
+  <button
+    class="dyslexia-toggle"
+    id="dyslexia-toggle"
+    aria-pressed="false"
+    aria-label="Enable dyslexia-friendly reading mode"
+  >
+    Reading Mode
+  </button>
+
+  <main>
+    <h1>Dyslexia-Friendly Design Example</h1>
+
+    <p>
+      This page demonstrates a dyslexia-friendly reading mode toggle.
+      Click the "Reading Mode" button in the top-right corner to switch
+      between standard and dyslexia-optimized typography.
+    </p>
+
+    <h2>What Changes in Reading Mode</h2>
+
+    <p>
+      The dyslexia-friendly theme increases font size from 18px to 20px,
+      widens line height from 1.6 to 1.8 times the font size, and adds
+      extra letter and word spacing to reduce visual crowding. The
+      background shifts from light gray to a warm cream tone, which
+      reduces the visual stress that pure white backgrounds can cause
+      for many dyslexic readers.
+    </p>
+
+    <p>
+      Line length is also reduced from 65 to 55 characters per line,
+      making it easier to track from the end of one line to the beginning
+      of the next. All text remains left-aligned, because justified text
+      creates uneven spacing that produces "rivers of white" — a
+      particularly disorienting effect for people with dyslexia.
+    </p>
+
+    <h2>Typography Matters</h2>
+
+    <p>
+      This page uses Atkinson Hyperlegible, a font designed by the
+      Braille Institute specifically for character differentiation. Notice
+      how clearly you can distinguish between similar characters: the
+      capital I and lowercase l, the letters b and d, and the combination
+      rn versus the letter m. These distinctions are critical for readers
+      who experience letter-flipping or visual confusion.
+    </p>
+  </main>
+
+  <script>
+    (function () {
+      const btn = document.getElementById('dyslexia-toggle');
+      const STORAGE_KEY = 'dyslexia-mode';
+
+      // Restore saved preference
+      const saved = localStorage.getItem(STORAGE_KEY) === 'true';
+      if (saved) applyMode(true);
+
+      btn.addEventListener('click', function () {
+        const current = btn.getAttribute('aria-pressed') === 'true';
+        applyMode(!current);
+        localStorage.setItem(STORAGE_KEY, String(!current));
+      });
+
+      function applyMode(enabled) {
+        document.documentElement.setAttribute(
+          'data-theme',
+          enabled ? 'dyslexia' : 'default'
+        );
+        btn.setAttribute('aria-pressed', String(enabled));
+        btn.setAttribute(
+          'aria-label',
+          enabled
+            ? 'Disable dyslexia-friendly reading mode'
+            : 'Enable dyslexia-friendly reading mode'
+        );
+        btn.textContent = enabled ? 'Standard Mode' : 'Reading Mode';
+      }
+    })();
+  </script>
+</body>
+</html>
